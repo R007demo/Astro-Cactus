@@ -16,7 +16,7 @@ Astro Cactus is a simple opinionated starter built with [Astro](https://astro.bu
 5. [Commands](#commands)
 6. [Configure](#configure)
 7. [Updating](#updating)
-8. [Adding posts, notes, and tags](#adding-posts-notes-and-tags)
+8. [Adding posts, notes, tags, and categories](#adding-posts-notes-tags-and-categories)
    - [Post Frontmatter](#post-frontmatter)
    - [Note Frontmatter](#note-frontmatter)
    - [Tag Frontmatter](#tag-frontmatter)
@@ -110,7 +110,7 @@ If you've forked the template, you can [sync the fork](https://docs.github.com/e
 
 If you have a template repository, you can add this template as a remote, [as discussed here](https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository).
 
-## Adding posts, notes, and tags
+## Adding posts, notes, tags, and categories
 
 This theme uses [Content Collections](https://docs.astro.build/en/guides/content-collections/) to organise local Markdown and MDX files, as well as type-checking frontmatter with a schema -> `src/content.config.ts`.
 
@@ -132,6 +132,7 @@ The posts/notes/tags included with this template are there as an example of how 
 | publishDate \*         | Again pretty simple. To change the date format/locale, currently **en-GB**, update the date option in `src/site.config.ts`. Note you can also pass additional options to the component `<FormattedDate>` if required.                                                                                        |
 | updatedDate            | This is an optional date representing when a post has been updated, in the same format as the publishDate.                                                                                                                                                                                                   |
 | tags                   | Tags are optional with any created post. Any new tag(s) will be shown in `your-domain.com/posts` & `your-domain.com/tags`, and generate the page(s) `your-domain.com/tags/[yourTag]`                                                                                                                         |
+| categories             | Categories are optional and organise posts into broader archives. Any category added here appears at `your-domain.com/categories` and generates a paginated archive at `your-domain.com/categories/[yourCategory]`.                                                                                              |
 | coverImage             | This is an optional object that will add a cover image to the top of a post. Include both a `src`: "_path-to-image_" and `alt`: "_image alt_". You can view an example in `src/content/post/testing/cover-image/index.md`.                                                                                                 |
 | ogImage                | This is an optional property. An OG Image will be generated automatically for every post where this property **isn't** provided. If you would like to create your own for a specific post, include this property and a link to your image, the theme will then skip automatically generating one.            |
 | draft                  | This is an optional property as it is set to false by default in the schema. By adding true, the post will be filtered out of the production build in a number of places, inc. getAllPosts() calls, og-images, rss feeds, and generated page[s]. You can view an example in `src/content/post/testing/draft-post.md` |

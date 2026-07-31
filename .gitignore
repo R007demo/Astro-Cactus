@@ -14,12 +14,20 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+!.example.env
+
+# local test and browser automation artifacts
+.playwright-mcp/
+coverage/
 
 # macOS-specific files
 .DS_Store
 
 # misc
 *.pem
+*.key
+*.p12
+*.pfx
 .cache
 .astro

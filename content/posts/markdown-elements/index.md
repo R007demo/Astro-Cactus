@@ -4,6 +4,7 @@ description: "This post is for testing and listing a number of different markdow
 publishDate: "22 Feb 2023"
 updatedDate: 22 Jan 2024
 tags: ["test", "markdown"]
+categories: ["guides"]
 pinned: true
 ---
 
