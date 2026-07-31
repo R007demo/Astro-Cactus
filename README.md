@@ -16,15 +16,16 @@ Astro Cactus is a simple opinionated starter built with [Astro](https://astro.bu
 5. [Commands](#commands)
 6. [Configure](#configure)
 7. [Updating](#updating)
-8. [Adding posts, notes, tags, and categories](#adding-posts-notes-tags-and-categories)
+8. [What's new in v8.3.0](#whats-new-in-v830)
+9. [Adding posts, notes, tags, and categories](#adding-posts-notes-tags-and-categories)
    - [Post Frontmatter](#post-frontmatter)
    - [Note Frontmatter](#note-frontmatter)
    - [Tag Frontmatter](#tag-frontmatter)
    - [Frontmatter Snippets](#frontmatter-snippets)
-9. [Pagefind search](#pagefind-search)
-10. [Analytics](#analytics)
-11. [Deploy](#deploy)
-12. [Acknowledgment](#acknowledgment)
+10. [Pagefind search](#pagefind-search)
+11. [Analytics](#analytics)
+12. [Deploy](#deploy)
+13. [Acknowledgment](#acknowledgment)
 
 ## Key Features
 
@@ -70,6 +71,10 @@ pnpm dlx create-astro --template chrismwilliams/astro-theme-cactus
 
 ![Astro Theme Cactus in a dark theme mode](https://github.com/chrismwilliams/astro-theme-cactus/assets/12715988/e0e575e2-445f-4c2d-a812-b5b53d2d9031)
 
+### Category archives
+
+![Astro Cactus category archive page](public/images/categories-overview.png)
+
 ## Commands
 
 Replace pnpm with your choice of npm / yarn
@@ -110,16 +115,32 @@ If you've forked the template, you can [sync the fork](https://docs.github.com/e
 
 If you have a template repository, you can add this template as a remote, [as discussed here](https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository).
 
+## What's new in v8.3.0
+
+- Adds a `categories` post frontmatter field, with lowercase and duplicate values normalised automatically.
+- Generates a category index at `/categories/` and paginated archives at `/categories/[category]/`.
+- Adds category links to post headers and the primary site navigation.
+- Adds category frontmatter to the included example posts and documents the workflow below.
+- Expands `.gitignore` to protect local environment files, browser automation output, coverage, and common private key formats.
+
 ## Adding posts, notes, tags, and categories
 
 This theme uses [Content Collections](https://docs.astro.build/en/guides/content-collections/) to organise local Markdown and MDX files, as well as type-checking frontmatter with a schema -> `src/content.config.ts`.
 
-Adding a post/note/tag is as simple as adding your .md(x) files to either `src/content/post`, `src/content/note`, and `src/content/tag` folders, the filename of which will be used as the slug/url.
+Adding a post, note, or tag is as simple as adding an `.md` or `.mdx` file to `content/posts`, `content/notes`, or `content/tags`; its filename becomes the slug/URL.
 
-The Tag collection allows you to override the content for generated tag pages. For example the template includes `src/content/tag/test.md` which overrides the content shown in `your-domain.com/tags/test`.
+The Tag collection allows you to override the content for generated tag pages. For example, `content/tags/test.md` overrides the content shown at `your-domain.com/tags/test`.
+
+Categories do not need separate content files. Add one or more category names in a post's frontmatter to create the relevant archive automatically:
+
+```yaml
+categories: ["guides", "astro"]
+```
+
+The category index is available at `your-domain.com/categories`, and each category archive is available at `your-domain.com/categories/[category]`.
 
 > **Note**
-> For a tag page to work, the file name (`src/content/tag/*`) must also be in a post's [tags frontmatter.](#post-frontmatter)
+> For a tag page to work, the file name (`content/tags/*`) must also be in a post's [tags frontmatter.](#post-frontmatter)
 
 The posts/notes/tags included with this template are there as an example of how to structure your frontmatter. Additionally, the [Astro docs](https://docs.astro.build/en/guides/markdown-content/) has a detailed section on markdown pages.
 
