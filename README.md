@@ -105,11 +105,6 @@ categories: ["research"]
 
 当前内部链接以根路径为基准。部署到 GitHub Pages 时，建议使用用户/组织根站点（`<user>.github.io`）或自定义域名；若部署到项目子路径，需要先为路由与链接补充 `base` 路径支持。
 
-## 安全与仓库卫生
-
-- 不提交 `.env`、私钥、证书、`dist/`、`node_modules/` 或浏览器自动化输出。
-- 将真实邮箱、社交账号、分析密钥和 Webmention Token 配置为公开前可审查的内容。
-- 发布前运行 `npm run check && npm run build`，确认类型检查、静态路由和搜索索引正常。
 
 ## 许可
 
