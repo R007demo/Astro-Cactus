@@ -9,93 +9,98 @@
 /* config for tailwindcss-typography plugin */
 @config "../../tailwind.config.ts";
 
-/* use a selector-based strategy for dark mode */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 /* register custom colour properties */
 @property --color-global-bg {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(98.48% 0 0);
+	initial-value: oklch(98.5% 0.003 270);
 }
 @property --color-global-text {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(26.99% 0.0096 235.05);
+	initial-value: oklch(25% 0.025 270);
 }
 @property --color-muted {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(44.6% 0.03 256.802);
+	initial-value: oklch(50% 0.025 270);
 }
 @property --color-link {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(55.44% 0.0431 185.69);
+	initial-value: oklch(42% 0.1 270);
 }
 @property --color-accent {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(55.27% 0.195 19.06);
+	initial-value: oklch(42% 0.1 270);
 }
 @property --color-accent-2 {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(18.15% 0 0);
+	initial-value: oklch(28% 0.07 270);
 }
 @property --color-quote {
 	syntax: "<color>";
 	inherits: true;
-	initial-value: oklch(55.27% 0.195 19.06);
+	initial-value: oklch(38% 0.055 270);
+}
+@property --color-amber {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(52% 0.12 75);
+}
+@property --color-coral {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(56% 0.16 30);
+}
+@property --color-amber-surface {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(97% 0.025 82);
+}
+@property --color-coral-surface {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(97% 0.02 28);
+}
+@property --color-border {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: oklch(90% 0.01 270);
 }
 
-/* you could refactor below to use light-dark(), depending on your target audience */
 @theme {
-	--color-global-bg: oklch(98.48% 0 0);
-	--color-global-text: oklch(26.99% 0.0096 235.05);
-	--color-muted: oklch(44.6% 0.03 256.802);
-	--color-link: oklch(55.44% 0.0431 185.69);
-	--color-accent: oklch(55.27% 0.195 19.06);
-	--color-accent-2: oklch(18.15% 0 0);
-	--color-quote: oklch(55.27% 0.195 19.06);
+	--color-global-bg: oklch(98.5% 0.003 270);
+	--color-global-text: oklch(25% 0.025 270);
+	--color-muted: oklch(50% 0.025 270);
+	--color-link: oklch(42% 0.1 270);
+	--color-accent: oklch(42% 0.1 270);
+	--color-accent-2: oklch(28% 0.07 270);
+	--color-quote: oklch(38% 0.055 270);
+	--color-amber: oklch(52% 0.12 75);
+	--color-coral: oklch(56% 0.16 30);
+	--color-amber-surface: oklch(97% 0.025 82);
+	--color-coral-surface: oklch(97% 0.02 28);
+	--color-border: oklch(90% 0.01 270);
 }
 
 @layer base {
 	html {
-		color-scheme: light dark;
+		color-scheme: light;
 		accent-color: var(--color-accent);
 		scrollbar-gutter: stable;
-
-		&[data-theme="light"] {
-			color-scheme: light;
-		}
-
-		&[data-theme="dark"] {
-			color-scheme: dark;
-			--color-global-bg: oklch(23.64% 0.0045 248);
-			--color-global-text: oklch(83.54% 0 264);
-			--color-muted: oklch(70.7% 0.022 261.325);
-			--color-link: oklch(70.44% 0.1133 349);
-			--color-accent: oklch(70.91% 0.1415 163.7);
-			--color-accent-2: oklch(94.66% 0 0);
-			--color-quote: oklch(94.8% 0.106 136.49);
-		}
-
-		--color-mode-transition-duration: 300ms;
-		--color-mode-transition-easing: ease-in-out;
-
-		transition:
-			--color-global-bg var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-global-text var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-muted var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-link var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-accent var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-accent-2 var(--color-mode-transition-duration) var(--color-mode-transition-easing),
-			--color-quote var(--color-mode-transition-duration) var(--color-mode-transition-easing);
 	}
 
 	:target {
 		scroll-margin-block: 5ex;
+	}
+
+	body {
+		font-family:
+			"Source Sans 3", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+			"Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 	}
 
 	@view-transition {
@@ -120,11 +125,70 @@
 	@import "./components/github-card.css";
 
 	.cactus-link {
-		@apply hover:decoration-link underline underline-offset-2 hover:decoration-2;
+		@apply decoration-accent/35 hover:decoration-link underline underline-offset-4 hover:decoration-2;
 	}
 
 	.title {
-		@apply text-accent-2 text-2xl font-semibold;
+		@apply text-accent-2 text-2xl font-bold tracking-tight;
+	}
+
+	.article-title {
+		@apply border-coral border-s-4 ps-4;
+	}
+
+	.section-heading {
+		@apply border-amber text-accent-2 border-s-3 ps-3 text-lg font-bold tracking-tight;
+	}
+
+	.signal-tag {
+		@apply bg-amber-surface text-amber inline-flex items-center rounded-sm border border-amber/20 px-2 py-0.5 text-xs font-semibold tracking-wide;
+	}
+
+	.article-content :where(pre, table) {
+		max-width: 100%;
+		overflow-x: auto;
+	}
+
+	.article-content :where(h2) {
+		border-inline-start: 3px solid var(--color-amber);
+		padding-inline-start: 0.75rem;
+	}
+
+	.article-content :where(h3) {
+		color: var(--color-accent);
+	}
+
+	.article-content :where(table) {
+		display: block;
+		width: max-content;
+		min-width: 100%;
+	}
+
+	.article-content :where(div[style*="overflow-x"]) {
+		background: #f3f5fa !important;
+		border-color: var(--color-border) !important;
+		border-radius: 0.375rem !important;
+		box-shadow: none;
+	}
+
+	.article-content :where(div[style*="overflow-x"] pre) {
+		background: transparent !important;
+		color: var(--color-global-text) !important;
+	}
+
+	.article-content .expressive-code {
+		--ec-brdCol: var(--color-border);
+		--ec-codeBg: #f3f5fa;
+		--ec-codeFg: #24292f;
+		background: #f3f5fa;
+	}
+
+	.article-content .expressive-code pre {
+		background: #f3f5fa !important;
+	}
+
+	.article-content .expressive-code .frame.is-terminal .header {
+		display: none;
 	}
 }
 
@@ -134,8 +198,8 @@
 	--tw-prose-bullets: var(--color-global-text);
 	--tw-prose-code: var(--color-global-text);
 	--tw-prose-headings: var(--color-accent-2);
-	--tw-prose-hr: 0.5px dashed #666;
-	--tw-prose-links: var(--color-global-text);
+	--tw-prose-hr: 1px solid var(--color-border);
+	--tw-prose-links: var(--color-link);
 	--tw-prose-quotes: var(--color-quote);
-	--tw-prose-th-borders: #666;
+	--tw-prose-th-borders: var(--color-border);
 }

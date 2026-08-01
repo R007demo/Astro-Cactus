@@ -1,260 +1,102 @@
-<div align="center">
-  <img alt="Astro Cactus logo" src="https://github.com/user-attachments/assets/92dfbabf-ca65-4bf6-991d-9a71e5319880" width="70" />
-</div>
-<h1 align="center">
-  Astro Cactus
-</h1>
+# Astro Security Blog
 
-Astro Cactus is a simple opinionated starter built with [Astro](https://astro.build). Use it to create an easy-to-use blog or website.
+一个面向技术研究与安全写作的 Astro 静态博客。它使用固定浅色主题、紧凑的时间线式文章列表，以及为代码审计和长篇技术文章优化的排版。
 
-## Table Of Contents
+## v8.4.0
 
-1. [Key Features](#key-features)
-2. [Demo](#demo-)
-3. [Quick start](#quick-start)
-4. [Preview](#preview)
-5. [Commands](#commands)
-6. [Configure](#configure)
-7. [Updating](#updating)
-8. [What's new in v8.3.0](#whats-new-in-v830)
-9. [Adding posts, notes, tags, and categories](#adding-posts-notes-tags-and-categories)
-   - [Post Frontmatter](#post-frontmatter)
-   - [Note Frontmatter](#note-frontmatter)
-   - [Tag Frontmatter](#tag-frontmatter)
-   - [Frontmatter Snippets](#frontmatter-snippets)
-10. [Pagefind search](#pagefind-search)
-11. [Analytics](#analytics)
-12. [Deploy](#deploy)
-13. [Acknowledgment](#acknowledgment)
+本版本将模板调整为可直接继续开发和发布的技术博客基线：
 
-## Key Features
+- 固定使用浅色主题，移除深色模式、主题切换器和双主题代码高亮。
+- 建立深靛蓝、琥珀与珊瑚的语义色体系，用于导航、标题、分类、标签和提示状态。
+- 使用新的终端提示符 Logo，并同步更新 favicon、PWA 主题色和生成的 OG 图片风格。
+- 优化文章正文、引用、表格、ASCII 图和代码块：统一浅灰背景、细边框，并支持横向滚动。
+- 扩宽长文正文并保留桌面端目录；修复移动端代码、表格和页脚导致的横向溢出。
+- 添加 Categories 首页与分类归档，文章可通过 `categories` frontmatter 自动归类。
+- 文章列表采用更紧凑的年份分组，移除多余分隔线。
+- 首页联系区保留 GitHub，并添加开发阶段占位邮箱 `research@example.com`；发布前请替换。
+- 移除仅用于样式回归的 `API_ROUTE_TRACING_METHODOLOGY` 测试文章。
+- 补充 `.gitignore`，忽略环境变量、浏览器自动化产物、覆盖率报告与常见私钥文件。
 
-- Astro v6 Fast 🚀
-- Tailwind v4
-- Accessible, semantic HTML markup
-- Responsive & SEO-friendly
-- Dark & Light mode
-- MD & [MDX](https://docs.astro.build/en/guides/markdown-content/#mdx-only-features) posts & notes
-  - Includes [Admonitions](https://astro-cactus.chriswilliams.dev/posts/markdown-elements/admonitions/)
-- [Satori](https://github.com/vercel/satori) for creating open graph png images
-- [Automatic RSS feeds](https://docs.astro.build/en/guides/rss)
-- [Webmentions](https://webmention.io/)
-- Auto-generated:
-  - [sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)
-  - [robots.txt](https://github.com/alextim/astro-lib/blob/main/packages/astro-robots-txt/README.md)
-  - [web app manifest](https://github.com/alextim/astro-lib/blob/main/packages/astro-webmanifest/README.md)
-- [Pagefind](https://pagefind.app/) static search library integration
-- [Astro Icon](https://github.com/natemoo-re/astro-icon) svg icon component
-- [Expressive Code](https://expressive-code.com/) code blocks and syntax highlighter
+## 功能
 
-## Demo 💻
+- Astro 7 静态站点与 Tailwind CSS 4。
+- Markdown / MDX 内容集合及 frontmatter 类型校验。
+- 文章、笔记、标签和分类归档。
+- Expressive Code 代码高亮与单一 GitHub Light 主题。
+- Pagefind 本地全文搜索与标签过滤。
+- RSS、sitemap、robots.txt、Web App Manifest 和自动 OG 图片。
+- 响应式布局与无障碍导航。
 
-Check out the [Demo](https://astro-cactus.chriswilliams.dev/), hosted on Netlify
-
-## Quick start
-
-[Create a new repo](https://github.com/chrismwilliams/astro-theme-cactus/generate) from this template.
+## 快速开始
 
 ```bash
-# npm 7+
-npm create astro@latest -- --template chrismwilliams/astro-theme-cactus
-
-# pnpm
-pnpm dlx create-astro --template chrismwilliams/astro-theme-cactus
+npm install
+npm run dev
 ```
 
-[![Deploy with Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/chrismwilliams/astro-theme-cactus) [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fchrismwilliams%2Fastro-theme-cactus&project-name=astro-theme-cactus)
+默认开发地址为 `http://localhost:4321/`。生产构建：
 
-## Preview
+```bash
+npm run build
+```
 
-![Astro Theme Cactus in a light theme mode](https://github.com/chrismwilliams/astro-theme-cactus/assets/12715988/84c89d42-4525-4674-b10c-6d6ebdc06382)
+构建输出位于 `dist/`；构建后会自动生成 Pagefind 搜索索引。
 
-![Astro Theme Cactus in a dark theme mode](https://github.com/chrismwilliams/astro-theme-cactus/assets/12715988/e0e575e2-445f-4c2d-a812-b5b53d2d9031)
+## 发布前配置
 
-### Category archives
+在 `src/site.config.ts` 替换下列站点信息：
 
-![Astro Cactus category archive page](public/images/categories-overview.png)
+- `url`：公开站点 URL。
+- `title`、`author` 与 `description`：页面标题、署名和默认 SEO 描述。
+- `lang` 与 `ogLocale`：站点语言。
 
-## Commands
+同时检查：
 
-Replace pnpm with your choice of npm / yarn
+- `src/components/SocialList.astro`：替换 GitHub 地址与占位邮箱。
+- `public/icon.svg`：如需自定义品牌图标，替换后执行一次构建以重新生成 PWA 图标。
+- `public/social-card.png`：替换默认社交分享图。
+- `astro.config.ts`：按部署域名、站点图标和静态输出需求调整。
 
-| Command          | Action                                                         |
-| :--------------- | :------------------------------------------------------------- |
-| `pnpm install`   | Installs dependencies                                          |
-| `pnpm dev`       | Starts local dev server at `localhost:3000`                    |
-| `pnpm build`     | Build your production site to `./dist/`                        |
-| `pnpm postbuild` | Pagefind script to build the static search of your blog posts  |
-| `pnpm preview`   | Preview your build locally, before deploying                   |
-| `pnpm sync`      | Generate types based on your config in `src/content/config.ts` |
+## 内容写作
 
-## Configure
+文章放在 `content/posts/`，笔记放在 `content/notes/`，标签页放在 `content/tags/`。文件名即为 URL slug。
 
-- Edit the template's config file `src/site.config.ts`
-  - **Important**: set the url property with your own domain.
-  - Modify the settings for markdown code blocks, generated by [Expressive Code](https://expressive-code.com). Astro Cactus has both a dark (dracula) and light (github-light) theme. You can find more options [@ expressive-code](https://expressive-code.com/guides/themes/#available-themes).
-- Update file `astro.config.ts`
-  - [astro-webmanifest options](https://github.com/alextim/astro-lib/blob/main/packages/astro-webmanifest/README.md)
-- Replace & update files within the `/public` folder:
-  - icon.svg - used as the source to create favicons & manifest icons
-  - social-card.png - used as the default og:image
-- Modify file `src/styles/global.css` with your own light and dark styles, and customise [Tailwind's theme settings](https://tailwindcss.com/docs/theme#customizing-your-theme).
-- Edit social links in `src/components/SocialList.astro` to add/replace your media profile. Icons can be found @ [icones.js.org](https://icones.js.org/), per [Astro Icon's instructions](https://www.astroicon.dev/guides/customization/#find-an-icon-set).
-- Create/edit posts & notes for your blog within `src/content/post/` & `src/content/note/` with .md/mdx file(s). See [below](#adding-posts-notes-and-tags) for more details.
-  - Read [this post](http://astro-cactus.chriswilliams.dev/posts/webmentions/) for adding webmentions to your site.
-  - Add any custom Tag pages for related blog posts in `/src/content/tag/`, ensuring that the file name is the same as the tag.
-- OG Image:
-  - If you would like to change the style of the generated image the Satori library creates, open up `src/pages/og-image/_ogMarkup.ts` to the markup function where you can edit the html/tailwind-classes as necessary. You can use this [playground](https://og-playground.vercel.app/) to aid your design.
-  - You can also create your own og images and skip satori generating it for you by adding an ogImage property in the frontmatter with a link to the asset, an example can be found in `src/content/post/testing/social-image.md`. More info on frontmatter can be found [below](#post-frontmatter)
-- Optional:
-  - Fonts: This theme sets the body element to the font family `font-mono`, in `src/layouts/Base.astro` on the `<body>`. You can change fonts by removing the variant `font-mono`, after which TailwindCSS will default to the `font-sans` [font family stack](https://tailwindcss.com/docs/font-family).
-
-## Updating
-
-If you've forked the template, you can [sync the fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) with your own project, remembering to **not** click Discard Changes as you will lose your own.
-
-If you have a template repository, you can add this template as a remote, [as discussed here](https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository).
-
-## What's new in v8.3.0
-
-- Adds a `categories` post frontmatter field, with lowercase and duplicate values normalised automatically.
-- Generates a category index at `/categories/` and paginated archives at `/categories/[category]/`.
-- Adds category links to post headers and the primary site navigation.
-- Adds category frontmatter to the included example posts and documents the workflow below.
-- Expands `.gitignore` to protect local environment files, browser automation output, coverage, and common private key formats.
-
-## Adding posts, notes, tags, and categories
-
-This theme uses [Content Collections](https://docs.astro.build/en/guides/content-collections/) to organise local Markdown and MDX files, as well as type-checking frontmatter with a schema -> `src/content.config.ts`.
-
-Adding a post, note, or tag is as simple as adding an `.md` or `.mdx` file to `content/posts`, `content/notes`, or `content/tags`; its filename becomes the slug/URL.
-
-The Tag collection allows you to override the content for generated tag pages. For example, `content/tags/test.md` overrides the content shown at `your-domain.com/tags/test`.
-
-Categories do not need separate content files. Add one or more category names in a post's frontmatter to create the relevant archive automatically:
+文章最小 frontmatter：
 
 ```yaml
-categories: ["guides", "astro"]
+---
+title: "文章标题"
+description: "用于搜索与社交分享的文章摘要。"
+publishDate: 2026-07-31
+tags: ["web security"]
+categories: ["research"]
+---
 ```
 
-The category index is available at `your-domain.com/categories`, and each category archive is available at `your-domain.com/categories/[category]`.
+`tags` 与 `categories` 会自动去重并转换为小写。分类不需要单独创建文件：添加分类后，`/categories/` 和对应的 `/categories/<category>/` 归档会在构建时生成。
 
-> **Note**
-> For a tag page to work, the file name (`content/tags/*`) must also be in a post's [tags frontmatter.](#post-frontmatter)
+## 常用命令
 
-The posts/notes/tags included with this template are there as an example of how to structure your frontmatter. Additionally, the [Astro docs](https://docs.astro.build/en/guides/markdown-content/) has a detailed section on markdown pages.
+| 命令 | 用途 |
+| --- | --- |
+| `npm run dev` | 启动本地开发服务器 |
+| `npm run check` | 执行 Astro 与 Biome 检查 |
+| `npm run build` | 生成静态站点与 Pagefind 索引 |
+| `npm run preview` | 预览 `dist/` 产物 |
+| `npm run format` | 格式化项目文件 |
 
-### Post Frontmatter
+## 部署
 
-| Property (\* required) | Description                                                                                                                                                                                                                                                                                                  |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| title \*               | Self explanatory. Used as the text link to the post, the h1 on the posts' page, and the pages title property. Has a max length of 60 chars, set in `src/content/config.ts`                                                                                                                                   |
-| description \*         | Similar to above, used as the seo description property. Has a min length of 50 and a max length of 160 chars, set in the post schema.                                                                                                                                                                        |
-| publishDate \*         | Again pretty simple. To change the date format/locale, currently **en-GB**, update the date option in `src/site.config.ts`. Note you can also pass additional options to the component `<FormattedDate>` if required.                                                                                        |
-| updatedDate            | This is an optional date representing when a post has been updated, in the same format as the publishDate.                                                                                                                                                                                                   |
-| tags                   | Tags are optional with any created post. Any new tag(s) will be shown in `your-domain.com/posts` & `your-domain.com/tags`, and generate the page(s) `your-domain.com/tags/[yourTag]`                                                                                                                         |
-| categories             | Categories are optional and organise posts into broader archives. Any category added here appears at `your-domain.com/categories` and generates a paginated archive at `your-domain.com/categories/[yourCategory]`.                                                                                              |
-| coverImage             | This is an optional object that will add a cover image to the top of a post. Include both a `src`: "_path-to-image_" and `alt`: "_image alt_". You can view an example in `src/content/post/testing/cover-image/index.md`.                                                                                                 |
-| ogImage                | This is an optional property. An OG Image will be generated automatically for every post where this property **isn't** provided. If you would like to create your own for a specific post, include this property and a link to your image, the theme will then skip automatically generating one.            |
-| draft                  | This is an optional property as it is set to false by default in the schema. By adding true, the post will be filtered out of the production build in a number of places, inc. getAllPosts() calls, og-images, rss feeds, and generated page[s]. You can view an example in `src/content/post/testing/draft-post.md` |
+这是一个纯静态站点，将 `dist/` 发布到 GitHub Pages、Cloudflare Pages、Netlify、Vercel 或任意静态托管服务即可。
 
-### Note Frontmatter
+当前内部链接以根路径为基准。部署到 GitHub Pages 时，建议使用用户/组织根站点（`<user>.github.io`）或自定义域名；若部署到项目子路径，需要先为路由与链接补充 `base` 路径支持。
 
-| Property (\* required) | Description                                                                                                           |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| title \*               | Used as the link text to the note, the pages title property, and the h1 of said note page. Has a max length 60 chars. |
-| description            | Optional. Used for the head meta description property.                                                                |
-| publishDate \*         | ISO 8601 format with offsets allowed.                                                                                 |
+## 安全与仓库卫生
 
-### Tag Frontmatter
+- 不提交 `.env`、私钥、证书、`dist/`、`node_modules/` 或浏览器自动化输出。
+- 将真实邮箱、社交账号、分析密钥和 Webmention Token 配置为公开前可审查的内容。
+- 发布前运行 `npm run check && npm run build`，确认类型检查、静态路由和搜索索引正常。
 
-| Property (\* required) | Description                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------- |
-| title                  | Optional. Used as the h1 on the tags' page, and the pages title property. Has a max length of 60 chars. |
-| description            | Optional. Used for the head meta description and the first paragraph under the h1.                      |
-
-### Frontmatter snippets
-
-Astro Cactus includes a helpful VSCode snippet which creates a frontmatter 'stub' for posts and note's, found here -> `.vscode/post.code-snippets`. Start typing the word `frontmatter` on your newly created .md(x) file to trigger it. Visual Studio Code snippets appear in IntelliSense via (⌃Space) on mac, (Ctrl+Space) on windows.
-
-## Pagefind search
-
-This integration brings a static search feature for searching blog posts and notes. In its current form, pagefind only works once the site has been built. This theme adds a postbuild script that should be run after Astro has built the site. You can preview locally by running both build && postbuild.
-
-Search results only includes pages from posts and notes. If you would like to include other/all your pages, remove/re-locate the attribute `data-pagefind-body` to the article tag found in `src/layouts/BlogPost.astro` and `src/components/note/Note.astro`.
-
-It also allows you to filter posts by tags added in the frontmatter of blog posts. If you would rather remove this, remove the data attribute `data-pagefind-filter="tag"` from the link in `src/components/blog/Masthead.astro`.
-
-If you would rather not include this integration, simply remove the component `src/components/Search.astro`, and uninstall both `@pagefind/default-ui` & `pagefind` from package.json. You will also need to remove the postbuild script from here as well.
-
-You can reduce the initial css payload of your css, [as demonstrated here](https://github.com/chrismwilliams/astro-theme-cactus/pull/145#issue-1943779868), by lazy loading the web components styles.
-
-## Analytics
-
-You may want to track the number of visitors you receive to your blog/website in order to understand trends and popular posts/pages you've created. There are a number of providers out there one could use, including web hosts such as [vercel](https://vercel.com/analytics), [netlify](https://www.netlify.com/products/analytics/), and [cloudflare](https://www.cloudflare.com/web-analytics/).
-
-This theme/template doesn't include a specific solution due to there being a number of use cases and/or options which some people may or may not use.
-
-You may be asked to included a snippet inside the **HEAD** tag of your website when setting it up, which can be found in `src/layouts/Base.astro`. Alternatively, you can add the snippet in `src/components/BaseHead.astro`.
-
-## Deploy
-
-For guidence, the [Astro docs](https://docs.astro.build/en/guides/deploy/) has a great breakdown of how to deploy your own Astro site on various platforms and their idiosyncrasies.
-
-By default, the theme prerenders all pages and endpoints, with the [`'static'` output](https://docs.astro.build/en/reference/configuration-reference/#output), and the [`'./dist'`](https://docs.astro.build/en/reference/configuration-reference/#outdir) output directory.
-
-You do not need to add any adapter to use this theme.
-
-### Cloudflare Workers
-
-If deploying via Cloudflare Workers, you may have [issues](https://github.com/chrismwilliams/astro-theme-cactus/issues/454) with regards to the OG image endpoints and it requiring a Node environment. To solve this, you will need to add a [Wrangler configuration file](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-you-have-a-static-site) for a static build.
-
-```jsonc
-{
-  "name": "astro-cactus",
-  // Set this to today's date
-  "compatibility_date": "2026-05-11",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
-}
-```
-
-If you are intending to use the [Clouflare adapter](https://docs.astro.build/en/guides/integrations-guide/cloudflare/), please set the [`prerenderEnvironment`](https://docs.astro.build/en/guides/integrations-guide/cloudflare/#prerenderenvironment) to `'node'`, and follow the [Cloudflare docs](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-your-site-uses-on-demand-rendering).
-
-> Please note the `nodejs_compat` flag, and the main entry point which is incorrect on Cloudflare's docs at the time of writing.
-
-```jsonc
-{
-  "name": "astro-cactus",
-  "main": "@astrojs/cloudflare/entrypoints/server",
-  // Set this to today's date
-  "compatibility_date": "2026-05-11",
-  "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
-  "assets": {
-    "binding": "ASSETS",
-    "directory": "./dist",
-    "not_found_handling": "404-page"
-  },
-  "observability": {
-    "enabled": true
-  }
-}
-```
-
-### Subdirectory deployment
-
-This theme doesn't handle subdirectory/base-path deployments (e.g. GitHub Pages project sites) out of the box and will cause [issues](https://github.com/chrismwilliams/astro-theme-cactus/pull/480).
-
-All internal links are root-absolute and don't take into account `base` path values.
-
-See Astro's docs on [base](https://docs.astro.build/en/reference/configuration-reference/#base) and [internal linking](https://docs.astro.build/en/guides/deploy/github/#how-to-deploy) if you require this.
-
-## Acknowledgment
-
-This theme was inspired by [Hexo Theme Cactus](https://github.com/probberechts/hexo-theme-cactus)
-
-## License
+## 许可
 
 MIT

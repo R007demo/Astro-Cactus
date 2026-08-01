@@ -17,19 +17,26 @@ export default {
 							},
 						},
 						blockquote: {
-							borderLeftWidth: "0",
+							background: "var(--color-amber-surface)",
+							borderInlineStart: "3px solid var(--color-amber)",
+							borderRadius: "0 0.375rem 0.375rem 0",
+							color: "var(--color-global-text)",
+							fontStyle: "normal",
+							padding: "0.75rem 1rem",
 						},
 						code: {
-							border: "1px dotted #666",
-							borderRadius: "2px",
+							background: "#f3f5fa",
+							border: "1px solid var(--color-border)",
+							borderRadius: "0.25rem",
+							fontWeight: "500",
+							padding: "0.1rem 0.3rem",
 						},
 						kbd: {
-							"&:where([data-theme='dark'], [data-theme='dark'] *)": {
-								background: "var(--color-global-text)",
-							},
+							background: "#f3f5fa",
 						},
 						hr: {
-							borderTopStyle: "dashed",
+							borderColor: "var(--color-border)",
+							borderTopStyle: "solid",
 						},
 						strong: {
 							fontWeight: "700",
@@ -52,16 +59,17 @@ export default {
 						},
 						/* Table */
 						"tbody tr": {
-							borderBottomWidth: "none",
+							borderBottom: "1px solid var(--color-border)",
 						},
 						tfoot: {
-							borderTop: "1px dashed #666",
+							borderTop: "1px solid var(--color-border)",
 						},
 						thead: {
-							borderBottomWidth: "none",
+							borderBottom: "1px solid var(--color-border)",
 						},
 						"thead th": {
-							borderBottom: "1px dashed #666",
+							background: "#f3f5fa",
+							borderBottom: "0",
 							fontWeight: "700",
 						},
 						'th[align="center"], td[align="center"]': {
@@ -76,6 +84,11 @@ export default {
 						".expressive-code, .admonition, .github-card": {
 							marginTop: "calc(var(--spacing)*4)",
 							marginBottom: "calc(var(--spacing)*4)",
+						},
+						".expressive-code": {
+							border: "1px solid var(--color-border)",
+							borderRadius: "0.375rem",
+							overflow: "hidden",
 						},
 					},
 				},

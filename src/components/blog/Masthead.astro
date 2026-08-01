@@ -28,18 +28,18 @@ const {
 		</div>
 	)
 }
-{data.draft ? <span class="text-base text-red-500">(Draft)</span> : null}
-<h1 class="title">
+{data.draft ? <span class="text-coral text-base">(Draft)</span> : null}
+<h1 class="title article-title">
 	{data.title}
 </h1>
 <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-	<p class="font-semibold">
+	<p class="text-muted font-semibold">
 		<FormattedDate date={data.publishDate} /> /{" "}
 		{readingTime}
 	</p>
 	{
 		data.updatedDate && (
-			<span class="bg-quote/5 text-quote rounded-lg px-2 py-1">
+			<span class="bg-coral-surface text-coral rounded-sm px-2 py-1 text-sm font-semibold">
 				Updated:
 				<FormattedDate class="ms-1" date={data.updatedDate} />
 			</span>
@@ -49,10 +49,10 @@ const {
 {
 	!!data.categories.length && (
 		<nav class="mt-2" aria-label="Categories">
-			<span class="font-semibold">Categories: </span>
+				<span class="text-amber font-semibold">Categories: </span>
 			{data.categories.map((category, i) => (
 				<span class="contents">
-					<a class="cactus-link inline-block" href={`/categories/${category}/`}>
+						<a class="signal-tag" href={`/categories/${category}/`}>
 						<span class="sr-only">View more blogs in the category </span>{category}
 					</a>{i < data.categories.length - 1 && ", "}
 				</span>
@@ -65,10 +65,10 @@ const {
 		<div class="mt-2">
 			<svg
 				aria-hidden="true"
-				class="inline-block h-6 w-6"
+				class="text-accent inline-block h-6 w-6"
 				fill="none"
 				focusable="false"
-				stroke="var(--color-muted)"
+				stroke="currentColor"
 				stroke-linecap="round"
 				stroke-linejoin="round"
 				stroke-width="1.5"
@@ -84,7 +84,7 @@ const {
 				<>
 					{/* prettier-ignore */}
 					<span class="contents">
-						<a class="cactus-link inline-block before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}><span class="sr-only">View more blogs with the tag&nbsp;</span>{tag}
+						<a class="cactus-link text-accent inline-block font-semibold before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}><span class="sr-only">View more blogs with the tag&nbsp;</span>{tag}
 						</a>{i < data.tags.length - 1 && ", "}
 					</span>
 				</>
