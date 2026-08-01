@@ -42,7 +42,7 @@ const latestNotes = allNotes
 		pinnedPosts.length > 0 && (
 			<section class="mt-16">
 				<h2 class="section-heading mb-6">Pinned Posts</h2>
-				<ul class="divide-border divide-y" role="list">
+				<ul class="space-y-1.5" role="list">
 					{pinnedPosts.map((p) => (
 						<li class="grid gap-0.5 py-1.5 first:pt-0 sm:grid-cols-[auto_1fr]">
 							<PostPreview post={p} />
@@ -54,7 +54,7 @@ const latestNotes = allNotes
 	}
 	<section class="mt-16">
 		<h2 class="section-heading mb-6"><a href="/posts/">Posts</a></h2>
-		<ul class="divide-border divide-y" role="list">
+		<ul class="space-y-1.5" role="list">
 			{
 				latestPosts.map((p) => (
 					<li class="grid gap-0.5 py-1.5 first:pt-0 sm:grid-cols-[auto_1fr]">
