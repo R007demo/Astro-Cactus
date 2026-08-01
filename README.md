@@ -27,6 +27,20 @@
 - RSS、sitemap、robots.txt、Web App Manifest 和自动 OG 图片。
 - 响应式布局与无障碍导航。
 
+## 当前效果
+
+首页展示联系入口、置顶文章与按时间排序的文章列表：
+
+![首页效果](public/images/security-blog-home.png)
+
+文章归档以紧凑年份分组呈现，并提供标签筛选入口：
+
+![文章列表效果](public/images/security-blog-posts.png)
+
+长文页面包含分类、标签、目录和分层标题：
+
+![文章页效果](public/images/security-blog-article.png)
+
 ## 快速开始
 
 ```bash
