@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import FormattedDate from "@/components/FormattedDate.astro";
+import { withBase } from "@/utils/paths";
 
 interface Props {
 	content: CollectionEntry<"post">;
@@ -52,7 +53,7 @@ const {
 				<span class="text-amber font-semibold">Categories: </span>
 			{data.categories.map((category, i) => (
 				<span class="contents">
-						<a class="signal-tag" href={`/categories/${category}/`}>
+						<a class="signal-tag" href={withBase(`/categories/${category}/`)}>
 						<span class="sr-only">View more blogs in the category </span>{category}
 					</a>{i < data.categories.length - 1 && ", "}
 				</span>
@@ -84,7 +85,7 @@ const {
 				<>
 					{/* prettier-ignore */}
 					<span class="contents">
-						<a class="cactus-link text-accent inline-block font-semibold before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={`/tags/${tag}/`}><span class="sr-only">View more blogs with the tag&nbsp;</span>{tag}
+						<a class="cactus-link text-accent inline-block font-semibold before:content-['#']" data-pagefind-filter={`tag:${tag}`} href={withBase(`/tags/${tag}/`)}><span class="sr-only">View more blogs with the tag&nbsp;</span>{tag}
 						</a>{i < data.tags.length - 1 && ", "}
 					</span>
 				</>

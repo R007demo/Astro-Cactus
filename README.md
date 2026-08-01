@@ -23,7 +23,7 @@
 - Markdown / MDX 内容集合及 frontmatter 类型校验。
 - 文章、笔记、标签和分类归档。
 - Expressive Code 代码高亮与单一 GitHub Light 主题。
-- Pagefind 本地全文搜索与标签过滤。
+- Pagefind 生产环境全文搜索与标签过滤。
 - RSS、sitemap、robots.txt、Web App Manifest 和自动 OG 图片。
 - 响应式布局与无障碍导航。
 
@@ -48,10 +48,11 @@ npm install
 npm run dev
 ```
 
-默认开发地址为 `http://localhost:4321/`。生产构建：
+默认开发地址为 `http://localhost:4321/`。开发服务器不会加载 Pagefind 搜索 UI；请使用生产预览验证搜索：
 
 ```bash
 npm run build
+npm run preview
 ```
 
 构建输出位于 `dist/`；构建后会自动生成 Pagefind 搜索索引。
@@ -87,7 +88,7 @@ categories: ["research"]
 ---
 ```
 
-`tags` 与 `categories` 会自动去重并转换为小写。分类不需要单独创建文件：添加分类后，`/categories/` 和对应的 `/categories/<category>/` 归档会在构建时生成。
+`tags` 与 `categories` 会自动去重并转换为小写。分类不需要单独创建文件：添加分类后，`/categories/` 和对应的 `/categories/<category>/` 归档会在构建时生成。完整的写作、搜索与发布流程见 [技术博客维护指南](content/posts/astro-security-blog-publishing-guide.md)。
 
 ## 常用命令
 
@@ -101,9 +102,11 @@ categories: ["research"]
 
 ## 部署
 
-这是一个纯静态站点，将 `dist/` 发布到 GitHub Pages、Cloudflare Pages、Netlify、Vercel 或任意静态托管服务即可。
+推送 `main` 后，`.github/workflows/deploy-pages.yml` 会构建完整 `dist/`（包括 `dist/pagefind/`）并发布到 GitHub Pages。
 
-当前内部链接以根路径为基准。部署到 GitHub Pages 时，建议使用用户/组织根站点（`<user>.github.io`）或自定义域名；若部署到项目子路径，需要先为路由与链接补充 `base` 路径支持。
+仓库 `R007demo/Astro-Cactus` 的默认站点地址为 <https://r007demo.github.io/Astro-Cactus/>。首次发布时，在 GitHub 仓库 Settings → Pages 中将 Source 设为 **GitHub Actions**。
+
+项目已配置 `base: "/Astro-Cactus"`；若改用自定义域名、用户根站点或新的仓库名，需要同步更新 `astro.config.ts` 与 `src/site.config.ts`，再重新构建。
 
 
 ## 许可
