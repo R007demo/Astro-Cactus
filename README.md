@@ -1,6 +1,6 @@
-# Astro Security Blog
+# Astro Technical Blog
 
-一个面向技术研究与安全写作的 Astro 静态博客。它使用固定浅色主题、紧凑的时间线式文章列表，以及为代码审计和长篇技术文章优化的排版。
+一个可用于任何主题的 Astro 静态博客模板。它使用固定浅色主题、紧凑的时间线式文章列表，以及适合长篇技术文章的排版。
 
 ## v8.4.0
 
@@ -83,8 +83,8 @@ npm run preview
 title: "文章标题"
 description: "用于搜索与社交分享的文章摘要。"
 publishDate: 2026-07-31
-tags: ["web security"]
-categories: ["research"]
+tags: ["web development"]
+categories: ["engineering"]
 ---
 ```
 
@@ -106,7 +106,7 @@ categories: ["research"]
 
 仓库 `R007demo/Astro-Cactus` 的默认站点地址为 <https://r007demo.github.io/Astro-Cactus/>。首次发布时，在 GitHub 仓库 Settings → Pages 中将 Source 设为 **GitHub Actions**。
 
-项目已配置 `base: "/Astro-Cactus"`；若改用自定义域名、用户根站点或新的仓库名，需要同步更新 `astro.config.ts` 与 `src/site.config.ts`，再重新构建。
+本站始终使用根路由，例如 `/posts/`、`/notes/` 和 `/categories/`；工作流不会为仓库名添加任何路径前缀。若部署到 GitHub Pages，请使用用户根站点仓库或配置自定义域名，并将 `src/site.config.ts` 的 `url` 改为实际站点地址。
 
 
 ## 许可

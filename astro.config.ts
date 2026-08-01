@@ -21,7 +21,6 @@ import { expressiveCodeOptions, siteConfig } from "./src/site.config";
 
 // https://astro.build/config
 export default defineConfig({
-	base: "/Astro-Cactus",
 	site: siteConfig.url,
 	image: {
 		domains: ["webmention.io"],

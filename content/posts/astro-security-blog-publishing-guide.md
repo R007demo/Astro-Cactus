@@ -1,6 +1,6 @@
 ---
 title: "从零维护 Astro 技术博客：写作、搜索与发布"
-description: "一份面向安全研究与技术写作的 Astro 博客维护指南，涵盖配置、Markdown、Pagefind 搜索、GitHub Pages 发布和日常发布流程。"
+description: "一份面向技术写作的 Astro 博客维护指南，涵盖配置、Markdown、Pagefind 搜索、GitHub Pages 发布和日常发布流程。"
 publishDate: 2026-07-31
 tags: ["astro", "github pages", "technical writing", "blogging"]
 categories: ["guides"]
@@ -8,7 +8,7 @@ categories: ["guides"]
 
 ## 适用场景
 
-本文面向希望长期维护个人技术博客的开发者，尤其适合发布安全研究、漏洞分析、CTF Writeup、工程复盘和工具笔记。目标不是把文章“写出来”，而是建立一套可重复执行的流程：内容结构稳定、链接不失效、搜索可用、发布可回滚。
+本文面向希望长期维护个人技术博客的创作者，适合发布开发实践、工程复盘、学习笔记、工具介绍和技术研究。目标不是把文章“写出来”，而是建立一套可重复执行的流程：内容结构稳定、链接不失效、搜索可用、发布可回滚。
 
 本文以本仓库为例：Astro 负责静态生成，Expressive Code 负责代码块，Pagefind 提供构建后的全文搜索，GitHub Actions 负责 GitHub Pages 发布。
 
@@ -19,9 +19,9 @@ categories: ["guides"]
 ```ts
 export const siteConfig = {
   url: "https://r007demo.github.io/Astro-Cactus/",
-  title: "Astro Security Blog",
+  title: "Astro Technical Blog",
   author: "R007demo",
-  description: "A technical research and security writing blog built with Astro",
+  description: "A flexible technical blog built with Astro",
   lang: "zh-CN",
   ogLocale: "zh_CN",
 };
@@ -85,7 +85,7 @@ pinned: false
 
 ## 四、技术文章写作技巧
 
-安全文章最容易的问题不是信息不足，而是读者无法复现你的判断。推荐按下面的顺序组织：
+技术文章最容易的问题不是信息不足，而是读者无法复现你的过程。推荐按下面的顺序组织：
 
 1. **结论与影响**：漏洞或技术要解决什么问题，影响什么版本、权限和资产。
 2. **前置条件**：需要账户、网络位置、特定配置还是用户交互。
@@ -172,8 +172,7 @@ dist/
 
 1. 部署命令是否是 `npm run build` 或 `pnpm build`，而不是单独的 `astro build`。
 2. 是否部署了整个 `dist/`，包括 `dist/pagefind/`。
-3. 项目页是否配置了正确的 `base` 路径。
-4. 浏览器网络面板中 `/Astro-Cactus/pagefind/` 是否返回 200。
+3. 浏览器网络面板中 `/pagefind/` 资源是否返回 200。
 
 ## 七、GitHub Pages 发布
 
@@ -184,26 +183,13 @@ dist/
 3. 生成静态页面、OG 图片、PWA 图标和 Pagefind 索引。
 4. 上传完整 `dist/` 并部署到 GitHub Pages。
 
-对于仓库地址 `R007demo/Astro-Cactus`，站点地址是：
-
-```text
-https://r007demo.github.io/Astro-Cactus/
-```
-
-这是项目页而不是用户根站点，因此 `astro.config.ts` 必须设置：
-
-```ts
-base: "/Astro-Cactus",
-site: "https://r007demo.github.io/Astro-Cactus/",
-```
-
-如果以后改用自定义域名或 `R007demo.github.io` 根仓库，应同步修改这两个配置并重新验证 RSS、sitemap、canonical URL 和 Pagefind 路径。
+本站固定使用根路径：`/posts/`、`/notes/`、`/categories/` 等，构建过程不会加入仓库名作为前缀。部署 GitHub Pages 时应使用 `R007demo.github.io` 用户根站点仓库，或绑定自定义域名；部署前同步更新 `src/site.config.ts` 的 `url`，再验证 RSS、sitemap、canonical URL 和 Pagefind 路径。
 
 ## 八、常见故障排查
 
 ### 部署后 CSS、图片或链接 404
 
-通常是项目页 `base` 未配置，或者新增链接仍以 `/` 开头。项目内部链接应使用基路径工具生成，静态资源也需要带上基路径。
+确认部署目标是根站点或已绑定的自定义域名，并检查部署产物是否完整包含 CSS、图片和 `pagefind/` 目录。项目内部链接统一使用根路径，例如 `/posts/`。
 
 ### Pages 工作流没有发布
 

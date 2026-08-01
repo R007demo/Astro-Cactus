@@ -1,7 +1,6 @@
 ---
 import Search from "@/components/Search.astro";
 import { menuLinks } from "@/site.config";
-import { withBase } from "@/utils/paths";
 import { siteConfig } from "../../site.config";
 ---
 
@@ -13,7 +12,7 @@ import { siteConfig } from "../../site.config";
 		<a
 			aria-current={Astro.url.pathname === "/" ? "page" : false}
 			class="inline-flex items-center sm:relative sm:inline-block"
-			href={withBase("/")}
+			href="/"
 		>
 			{
 				siteConfig.showLogo && (
@@ -51,7 +50,7 @@ import { siteConfig } from "../../site.config";
 					<a
 						aria-current={Astro.url.pathname === link.path ? "page" : false}
 						class="text-accent px-2 py-4 font-semibold sm:px-4 sm:py-0 sm:underline-offset-4 sm:hover:underline aria-[current=page]:text-amber aria-[current=page]:decoration-amber aria-[current=page]:underline aria-[current=page]:decoration-2"
-						href={withBase(link.path)}
+						href={link.path}
 					>
 						{link.title}
 					</a>
