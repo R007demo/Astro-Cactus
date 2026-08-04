@@ -102,10 +102,6 @@ categories: ["engineering"]
 
 ## 部署
 
-推送 `main` 后，`.github/workflows/deploy-pages.yml` 会构建完整 `dist/`（包括 `dist/pagefind/`）并发布到 GitHub Pages。
-
-仓库 `R007demo/Astro-Cactus` 的默认站点地址为 <https://r007demo.github.io/Astro-Cactus/>。首次发布时，在 GitHub 仓库 Settings → Pages 中将 Source 设为 **GitHub Actions**。
-
 本站始终使用根路由，例如 `/posts/`、`/notes/` 和 `/categories/`；工作流不会为仓库名添加任何路径前缀。若部署到 GitHub Pages，请使用用户根站点仓库或配置自定义域名，并将 `src/site.config.ts` 的 `url` 改为实际站点地址。
 
 
