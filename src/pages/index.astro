@@ -21,8 +21,8 @@ const pinnedPosts = allPostsByDate
 	.take(MAX_PINNED_POSTS)
 	.toArray();
 
-// Notes, set to a max of 5
-const MAX_NOTES = 5;
+// Notes, set to a max of 2
+const MAX_NOTES = 2;
 const allNotes = await getCollection("note");
 const latestNotes = allNotes
 	.sort(collectionDateSort)
@@ -70,7 +70,7 @@ const latestNotes = allNotes
 				<h2 class="section-heading mb-6">
 					<a href="/notes/">Notes</a>
 				</h2>
-				<ul class="space-y-6" role="list">
+				<ul class="space-y-3" role="list">
 					{latestNotes.map((note) => (
 						<li>
 							<Note note={note} as="h3" isPreview />

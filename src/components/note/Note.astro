@@ -9,11 +9,12 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 };
 
 const { as: Tag = "div", note, isPreview = false } = Astro.props;
-const { Content } = await render(note);
+// 列表态只渲染标题链接和日期，点击进详情页才渲染内容
+const { Content } = isPreview ? { Content: null } : await render(note);
 ---
 
 <article
-	class:list={[isPreview && "bg-global-text/5 inline-grid rounded-md px-4 py-3"]}
+	class:list={[isPreview && "bg-global-text/5 rounded-md px-4 py-3"]}
 	data-pagefind-body={isPreview ? false : true}
 >
 	<Tag class="title" class:list={{ "text-base": isPreview }}>
@@ -27,6 +28,11 @@ const { Content } = await render(note);
 			)
 		}
 	</Tag>
+	{
+		isPreview && note.data.description && (
+			<p class="text-muted mt-1 line-clamp-2 text-sm">{note.data.description}</p>
+		)
+	}
 	<FormattedDate
 		dateTimeOptions={{
 			hour: "2-digit",
@@ -37,10 +43,11 @@ const { Content } = await render(note);
 		}}
 		date={note.data.publishDate}
 	/>
-	<div
-		class="prose prose-sm prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0"
-		class:list={{ "line-clamp-6": isPreview }}
-	>
-		<Content />
-	</div>
+	{
+		!isPreview && (
+			<div class="prose prose-sm prose-cactus mt-4 max-w-none [&>p:last-of-type]:mb-0">
+				<Content />
+			</div>
+		)
+	}
 </article>
