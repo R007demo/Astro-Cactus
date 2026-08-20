@@ -49,27 +49,20 @@ dialog.pf-modal::backdrop {
 
 .pf-modal-body {
 	--pf-hover: var(--color-global-bg);
+	--pf-result-title-font-size: 1.0625rem;
+	--pf-result-excerpt-font-size: 0.75rem;
 
 	.pf-result-link,
 	.pf-heading-link {
-		background-size: 100% 6px;
-		background-position: bottom;
-		background-repeat: repeat-x;
-		background-image: linear-gradient(
-			transparent,
-			transparent 5px,
-			var(--color-global-text) 5px,
-			var(--color-global-text)
-		);
+		color: var(--color-accent-2);
+		font-weight: var(--font-weight-bold);
+		text-decoration: none;
 
 		&:hover {
-			text-decoration: none;
-			background-image: linear-gradient(
-				transparent,
-				transparent 4px,
-				var(--color-link) 4px,
-				var(--color-link)
-			);
+			text-decoration: underline;
+			text-decoration-color: var(--color-link);
+			text-decoration-thickness: 2px;
+			text-underline-offset: 4px;
 		}
 	}
 
@@ -77,7 +70,19 @@ dialog.pf-modal::backdrop {
 		align-self: flex-start;
 	}
 
+	.pf-result-title {
+		font-weight: var(--font-weight-bold);
+	}
+
+	.pf-result-excerpt,
 	.pf-heading-excerpt {
+		color: var(--color-muted);
+		margin: 8px 0 0 0;
+		padding: 4px 10px;
+		border-inline-start: 3px solid var(--color-accent-2);
+		border-radius: 0 4px 4px 0;
+		background: color-mix(in oklab, var(--color-accent-2) 6%, transparent);
+
 		mark {
 			--pf-mark: var(--color-accent-2);
 			font-weight: var(--font-weight-semibold);
